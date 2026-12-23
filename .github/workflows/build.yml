@@ -1,3 +1,4 @@
+# Fork: register workflows on default branch
 name: Build Linux release
 on:
   workflow_dispatch:
