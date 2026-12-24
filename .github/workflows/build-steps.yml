@@ -55,6 +55,21 @@ jobs:
         with:
           prepare-only: true
 
+      - name: Restore build cache from cancelled run
+        uses: actions/download-artifact@v4
+        with:
+          name: build-cache-${{ env.ARCH }}
+          run-id: 51349543165
+          github-token: ${{ github.token }}
+          path: .github/cache/
+
+      - name: Upload restored build cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-cache-${{ env.ARCH }}
+          path: .github/cache/build-cache-${{ env.ARCH }}.tar.zst
+          overwrite: true
+
   build_part_01:
     runs-on: ${{ inputs.runs-on }}
     needs: prep
